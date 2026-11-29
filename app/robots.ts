@@ -1,3 +1,4 @@
+import { domain } from '@/lib/utils'
 import type { MetadataRoute } from 'next'
  
 export default function robots(): MetadataRoute.Robots {
@@ -10,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       
     ],
-    sitemap: 'https://aviiportfolio.netlify.app/sitemap.xml',
+      sitemap: `/${domain}sitemap.xml`,
    
     
     

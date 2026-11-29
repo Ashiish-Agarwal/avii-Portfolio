@@ -1,4 +1,4 @@
-import React from "react";
+
 import {
   DraggableCardBody,
   DraggableCardContainer,
@@ -9,13 +9,7 @@ import Image from "next/image";
 
 export function DraggableCardDemo() {
   const items = [
-    {
-      title: "Courses Era my first Project",
-      image:
-        "/coursesera.png",
-      className: "absolute top-24 left-[45%] rotate-[-7deg]",
-      link:'https://courses-era.netlify.app'
-    },
+   
     {
       title: "laxybio",
       image:
@@ -56,7 +50,7 @@ export function DraggableCardDemo() {
       image:
         "/samuraigame.png",
       className: "absolute top-20 right-[35%] rotate-[2deg]",
-      link:'https://gamesamuraiadvik.vercel.app/'
+      link:'https://gamesamuraiadvik.vercel.app'
     },
     
    
@@ -69,14 +63,14 @@ export function DraggableCardDemo() {
       {items.map((item) => (
         <DraggableCardBody className={cn( '  ', item.className)}>
             <Link href={item.link}>
-          <Image
+          <Image 
           width={100}
           height={100}
           unoptimized
           
             src={item.image}
             alt={item.title}
-            className="pointer-events-none relative z-10 h-[200px] w-[450px] object-cover"
+            className="pointer-events-none relative z-10 sm:h-[100px] sm:w-[200px] h-[200px] w-[450px] object-cover"
             />
             </Link>
           <h3 className="mt-4 text-center text-2xl font-bold text-neutral-700 dark:text-neutral-300">

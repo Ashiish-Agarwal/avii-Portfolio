@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono , Sour_Gummy} from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import ClickSpark from "@/components/ClickSpark";
 import { ThemeProvider } from "@/components/themeprovider";
 import { ModeToggle } from "@/components/theme";
-import MusicPlayer from "@/components/MusicPlayer";
+import { domain } from "@/lib/utils";
+
 
 const sourGummy= Sour_Gummy({
   subsets: ["latin"],
@@ -19,32 +20,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
-  title: 'Avii Portfolio',
+  metadataBase: new URL(domain),
+  title: {
+    default: "Rust Full Stack Developer & Backend Engineer | Ashish Agarwal",
+    template: "%s | Ashish Agarwal",
+  },
   description:
-    'Web developers create websites for freelancing, jobs, internships, startups — legal and otherwise.',
+    "Rust developer building reliable backend systems, REST APIs and production web apps with Rust, Next.js, SvelteKit and Tauri.",
+  alternates: { canonical: "/" },
+
   openGraph: {
-    title: 'Avii Portfolio',
-    description:
-      'Explore Avii’s portfolio — modern web development for freelancers, startups, and businesses.',
-    url: 'https://aviiportfolio.netlify.app',
-    siteName: 'Avii Portfolio',
-    images: [
-      {
-        url: 'https://aviiportfolio.netlify.app/favicon.ico', // optional Open Graph image
-        width: 1200,
-        height: 630,
-        alt: 'Avii Portfolio Preview',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
+    title: "Ashish Agarwal | Rust Full Stack Developer",
+    description: "Backend systems, APIs and web apps built with Rust, Next.js, SvelteKit and Tauri.",
+    url: "/",
+    siteName: "Ashish Agarwal",
+    locale: "en_US",
+    type: "website",
+    // image comes from opengraph-image (see step 2)
   },
-  robots: {
-    index: true,
-    follow: true,
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Ashish Agarwal | Rust Full Stack Developer",
+    description: "Backend systems, APIs and web apps built with Rust, Next.js, SvelteKit and Tauri.",
+    creator: "@your_twitter_handle", // optional
   },
-}
+
+  robots: { index: true, follow: true },
+};
 
 export default function RootLayout({
   children,
